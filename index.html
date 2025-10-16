@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>mindcaretrack</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindCare</title>
+
+  <!-- 🌿 Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #a8edea, #fed6e3);
+      margin: 0;
+      padding: 20px;
+      color: #2b2b2b;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 80px;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      margin-bottom: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #274156;
+      margin-bottom: 5px;
+      font-family: "Quicksand", sans-serif;
+    }
+
+    p.subtitle {
+      font-size: 1rem;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    #menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    button {
+      background-color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      font-family: "Poppins", sans-serif;
+      min-width: 120px;
+    }
+
+    button:hover {
+      background-color: #f7f7f7;
+      transform: scale(1.03);
+    }
+
+    #app {
+      margin-top: 40px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    textarea {
+      width: 100%;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    #quote {
+      font-style: italic;
+      margin: 12px 0 18px;
+      color: #274156;
+      font-size: 1rem;
+      min-height: 48px;
+      transition: opacity 0.3s ease-in-out;
+      opacity: 1;
+    }
+
+    ul {
+      text-align: left;
+      display: inline-block;
+      margin-top: 5px;
+      padding-left: 20px;
+    }
+
+    .tips-box {
+      background: #fffafc;
+      border-radius: 12px;
+      padding: 10px 15px;
+      margin-top: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      button {
+        font-size: 14px;
+        padding: 10px 14px;
+        min-width: 100px;
+      }
+
+      #quote {
+        font-size: 0.95rem;
+      }
+
+      textarea {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="logo-container">
+    <img src="https://i.postimg.cc/5yrXnBzP/generated-image-1.jpg" alt="MindCare Logo" class="logo">
+    <h1>MindCare</h1>
+    <p class="subtitle">Your personal space for mood and motivation</p>
+  </div>
+
+  <div id="menu">
+    <button onclick="showSection('mood')">Track Mood</button>
+    <button onclick="showSection('quote')">Get Motivation</button>
+    <button onclick="showSection('journal')">Write Journal</button>
+    <button onclick="speakQuote()">🔊 Listen</button>
+  </div>
+
+  <div id="app"></div>
+
+  <script>
+    const quotes = [
+      "You are stronger than you think 🌟",
+      "Every day is a new beginning 🌼",
+      "Believe in yourself 💪",
+      "Your feelings are valid 🌸",
+      "Keep going — you’re doing great 🌞",
+      "Small steps each day lead to big changes ✨",
+      "Your potential is endless 🔥"
+    ];
+    const moodTips = {
+      Happy: ["Keep smiling 😄", "Share your joy with someone! 🌟"],
+      Sad: ["Take deep breaths 🌬️", "Listen to calming music 🎵", "Try a 5-minute meditation 🧘‍♂️"],
+      Calm: ["Maintain your calmness 🌿", "Try mindful breathing 🧘‍♀️", "Enjoy the quiet moment 🌸"],
+      Angry: ["Take a short walk 🚶‍♂️", "Count to 10 slowly 🔢", "Listen to soothing music 🎶"]
+    };
+    let currentQuote = "";
+
+    function showSection(section) {
+      let content = '';
+      if (section === 'mood') {
+        content = `
+          <h2>How are you feeling today?</h2>
+          <button onclick="saveMood('Happy')">😊 Happy</button>
+          <button onclick="saveMood('Sad')">😔 Sad</button>
+          <button onclick="saveMood('Calm')">😌 Calm</button>
+          <button onclick="saveMood('Angry')">😤 Angry</button>
+          <p id='message'></p>
+        `;
+      } else if (section === 'quote') {
+        content = `
+          <h2>💬 Daily Motivation</h2>
+          <p id='quote'>Click "New Quote" below for motivation 💖</p>
+          <button onclick='newQuote()'>New Quote</button>
+        `;
+      } else if (section === 'journal') {
+        content = `
+          <h2>📝 Write how you feel</h2>
+          <textarea id='note' rows='6' placeholder='Write here...'></textarea><br>
+          <button onclick='saveNote()'>Save</button>
+          <p id='saved'></p>
+        `;
+      }
+      document.getElementById('app').innerHTML = content;
+      // Load last mood or journal immediately
+      if (section === 'mood') loadMood();
+      if (section === 'journal') loadJournal();
+      if (section === 'quote') currentQuote = "";
+    }
+
+    function saveMood(mood) {
+      localStorage.setItem('mood', mood);
+      loadMood();
+    }
+
+    function loadMood() {
+      const msg = document.getElementById('message');
+      if (!msg) return;
+      const savedMood = localStorage.getItem('mood');
+      if (!savedMood) return;
+      let emoji = {
+        Happy: "😊",
+        Sad: "😔",
+        Calm: "😌",
+        Angry: "😤"
+      } [savedMood];
+      msg.innerHTML = `Mood saved: <strong>${savedMood}</strong> ${emoji}`;
+      if (moodTips[savedMood]) {
+        const tipsList = moodTips[savedMood].map(t => `<li>${t}</li>`).join("");
+        msg.innerHTML += `<div class="tips-box"><ul>${tipsList}</ul></div>`;
+      }
+    }
+
+    function saveNote() {
+      const noteField = document.getElementById('note');
+      if (!noteField) return;
+      const note = noteField.value.trim();
+      if (!note) return;
+      localStorage.setItem('journal', note);
+      loadJournal();
+    }
+
+    function loadJournal() {
+      const noteField = document.getElementById('note');
+      if (!noteField) return;
+      const savedNote = localStorage.getItem('journal');
+      if (savedNote) noteField.value = savedNote;
+      const savedMsg = document.getElementById('saved');
+      if (savedMsg) {
+        savedMsg.innerText = "Saved successfully 💖";
+        setTimeout(() => (savedMsg.innerText = ""), 2000);
+      }
+    }
+
+    function newQuote() {
+      const quoteEl = document.getElementById('quote');
+      if (!quoteEl) return;
+      const random = Math.floor(Math.random() * quotes.length);
+      currentQuote = quotes[random];
+      quoteEl.style.opacity = 0;
+      setTimeout(() => {
+        quoteEl.innerText = currentQuote;
+        quoteEl.style.opacity = 1;
+      }, 200);
+    }
+
+    function speakQuote() {
+      if (!currentQuote) {
+        alert("Please click 'Get Motivation' then 'New Quote' first! 💬");
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(currentQuote);
+      utterance.lang = "en-US";
+      utterance.rate = 1.0;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+    }
+    // Load default section (mood) on page load
+    window.onload = () => showSection('mood');
+  </script>
+
+</body>
+
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

@@ -1,0 +1,254 @@
+/* ========== MindCare — Complete CSS ========== */
+
+/* Import modern Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Quicksand:wght@400;600&display=swap");
+
+/* Theme variables */
+:root {
+  --bg-1: #a8edea;
+  --bg-2: #fed6e3;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --accent: #6dd3c7;
+  --muted: #6b6b6b;
+  --shadow: rgba(0, 0, 0, 0.08);
+}
+
+/* Page background + base */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", "Quicksand", sans-serif;
+  background: linear-gradient(120deg, var(--bg-1), var(--bg-2));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 48px;
+  box-sizing: border-box;
+  animation: pageFade 600ms ease;
+}
+
+/* Fade in */
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* App card */
+#app {
+  width: 92%;
+  max-width: 560px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 30px var(--shadow);
+  text-align: center;
+  box-sizing: border-box;
+  backdrop-filter: blur(6px);
+}
+
+/* Header */
+h1 {
+  margin: 0 0 8px 0;
+  font-size: 2.3rem;
+  letter-spacing: -0.02em;
+  color: #233047;
+  text-shadow: 0 6px 18px rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+  font-family: "Quicksand", sans-serif;
+}
+
+p.lead,
+#app > p {
+  margin: 8px 0 18px 0;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Menu button row */
+#menu {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+/* Primary buttons */
+button {
+  background: linear-gradient(180deg, #ffffff, #f6f6f6);
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  min-width: 120px;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.09);
+}
+
+button:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+/* Buttons used inside sections (smaller) */
+button.small {
+  padding: 8px 12px;
+  min-width: 90px;
+}
+
+/* Section container within #app */
+.section {
+  margin-top: 6px;
+  padding: 8px 4px 18px;
+  transition: opacity 250ms ease;
+}
+
+/* Headings inside sections */
+h2 {
+  margin: 14px 0 18px;
+  font-size: 1.35rem;
+  color: #1f3346;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+}
+
+/* Mood buttons row */
+.mood-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.mood-row button {
+  min-width: 84px;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+}
+
+/* Message / saved text */
+#message,
+#saved {
+  margin-top: 12px;
+  color: #2b6b5a;
+  font-weight: 600;
+}
+
+/* Quote styling */
+#quote {
+  font-style: italic;
+  margin: 8px 12px 14px;
+  color: #274156;
+  font-size: 1rem;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Textarea for journal */
+textarea#note {
+  width: calc(100% - 28px);
+  max-width: 100%;
+  min-height: 120px;
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid rgba(34, 50, 70, 0.08);
+  font-size: 0.95rem;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 6px 18px rgba(29, 44, 61, 0.03) inset;
+  resize: vertical;
+  outline: none;
+}
+
+/* Focus states */
+textarea:focus,
+input:focus,
+button:focus {
+  box-shadow: 0 6px 20px rgba(109, 211, 199, 0.15);
+  border-color: rgba(109, 211, 199, 0.4);
+}
+
+/* Back/home button style */
+button.ghost {
+  background: transparent;
+  border: 1px solid rgba(34, 50, 70, 0.08);
+  box-shadow: none;
+}
+
+/* Small helper text */
+.helper {
+  font-size: 0.85rem;
+  color: #6b6b6b;
+  margin-top: 8px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Responsive */
+@media (max-width: 420px) {
+  #app {
+    padding: 18px;
+    border-radius: 12px;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  button {
+    min-width: 100px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+  }
+  textarea#note {
+    min-height: 100px;
+  }
+}
+
+/* Floating bubbles for calm animation */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 255, 255, 0.2) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(255, 255, 255, 0.2) 0%,
+      transparent 40%
+    );
+  animation: float 8s infinite alternate ease-in-out;
+  z-index: -1;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(20px, -20px);
+  }
+}
